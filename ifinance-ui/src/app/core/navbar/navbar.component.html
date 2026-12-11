@@ -1,0 +1,72 @@
+<nav class="navbar" aria-label="Menu principal">
+
+  <div class="container">
+    <div class="p-grid">
+      <div class="p-col-12 navbar-bar">
+        <span class="navbar-brand">iFinance</span>
+        <button type="button" class="navbar-toggle" (click)="toggleMenu()"
+          [attr.aria-expanded]="displayingMenu" aria-controls="navbar-menu"
+          [attr.aria-label]="displayingMenu ? 'Fechar menu' : 'Abrir menu'">
+          <i class="pi pi-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fundo escuro: clicar fora do menu fecha o menu -->
+  @if (displayingMenu) {
+    <div class="navbar-backdrop" (click)="closeMenu()" aria-hidden="true"></div>
+  }
+
+  <ul id="navbar-menu" class="navbar-menu" [hidden]="!displayingMenu">
+    @if (isLoggedIn) {
+      <li class="navbar-close">
+        <button type="button" class="navbar-link" (click)="closeMenu()" aria-label="Fechar menu">
+          <i class="pi pi-times" aria-hidden="true"></i> Fechar
+        </button>
+      </li>
+      <li class="navbar-user">
+        {{ userName }}
+        @if (auth.hasPermission(permission.ADMIN)) {
+          <span class="navbar-role">Administrador</span>
+        }
+      </li>
+      @if (auth.hasPermission(permission.SEARCH_TRANSACTION)) {
+        <li class="navbar-menuitem">
+          <a routerLink="/transactions" (click)="closeMenu()">Transações</a>
+        </li>
+      }
+      @if (auth.hasPermission(permission.SEARCH_REPORT)) {
+        <li class="navbar-menuitem">
+          <a routerLink="/reports" (click)="closeMenu()">Relatórios</a>
+        </li>
+      }
+      @if (auth.hasPermission(permission.SEARCH_CATEGORY)) {
+        <li class="navbar-menuitem">
+          <a routerLink="/categories" (click)="closeMenu()">Categorias</a>
+        </li>
+      }
+      @if (auth.hasPermission(permission.ADMIN)) {
+        <li class="navbar-menuitem">
+          <a routerLink="/users" (click)="closeMenu()">Usuários</a>
+        </li>
+      }
+      <li class="navbar-menuitem">
+        <button type="button" class="navbar-link" (click)="logout()">Sair</button>
+      </li>
+    } @else {
+      <li class="navbar-close">
+        <button type="button" class="navbar-link" (click)="closeMenu()" aria-label="Fechar menu">
+          <i class="pi pi-times" aria-hidden="true"></i> Fechar
+        </button>
+      </li>
+      <li class="navbar-menuitem">
+        <a routerLink="/login" (click)="closeMenu()">Entrar</a>
+      </li>
+      <li class="navbar-menuitem">
+        <a routerLink="/users/new" (click)="closeMenu()">Cadastrar</a>
+      </li>
+    }
+  </ul>
+
+</nav>

@@ -1,0 +1,58 @@
+<div class="container">
+  <h1>Gestão de Usuários</h1>
+  <p class="subtitle">
+    Ative ou desative usuários e defina quem é administrador.
+    Usuários comuns só acessam as próprias transações, categorias e relatórios.
+  </p>
+
+  <p-table [value]="users" [loading]="loading" responsiveLayout="stack" [breakpoint]="'768px'">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nome</th>
+        <th>E-mail</th>
+        <th>Perfil</th>
+        <th>Situação</th>
+        <th class="col-actions-header"></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-user>
+      <tr>
+        <td>
+          {{ user.name }}
+          @if (isLoggedUser(user)) {
+            <span class="you">(você)</span>
+          }
+        </td>
+        <td>{{ user.email }}</td>
+        <td>
+          <p-tag [value]="user.admin ? 'Administrador' : 'Usuário'"
+            [severity]="user.admin ? 'info' : 'secondary'"></p-tag>
+        </td>
+        <td>
+          <p-tag [value]="user.active ? 'Ativo' : 'Inativo'"
+            [severity]="user.active ? 'success' : 'danger'"></p-tag>
+        </td>
+        <td class="col-actions">
+          <button pButton type="button"
+            [icon]="user.admin ? 'pi pi-user-minus' : 'pi pi-shield'"
+            [pTooltip]="user.admin ? 'Retirar administrador' : 'Tornar administrador'" tooltipPosition="top"
+            [attr.aria-label]="(user.admin ? 'Retirar perfil de administrador de ' : 'Tornar administrador ') + user.name"
+            [disabled]="isLoggedUser(user)"
+            (click)="confirmAdmin(user)"></button>
+          <button pButton type="button"
+            [icon]="user.active ? 'pi pi-ban' : 'pi pi-check'"
+            [class.p-button-danger]="user.active" [class.p-button-success]="!user.active"
+            [pTooltip]="user.active ? 'Desativar' : 'Ativar'" tooltipPosition="top"
+            [attr.aria-label]="(user.active ? 'Desativar ' : 'Ativar ') + user.name"
+            [disabled]="isLoggedUser(user)"
+            (click)="confirmActive(user)"></button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5">Nenhum usuário cadastrado.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

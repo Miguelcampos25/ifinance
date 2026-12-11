@@ -1,0 +1,27 @@
+.login {
+  max-width: 400px;
+  margin: auto;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-top: -8px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+button, a, input {
+  width: 100%;
+}
+
+.p-message-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}

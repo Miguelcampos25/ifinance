@@ -1,0 +1,119 @@
+@import "primeicons/primeicons.css";
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1e293b;
+}
+
+form {
+  max-width: 400px;
+  margin: auto;
+}
+
+.title {
+  text-align: center;
+}
+
+button, input, .p-select {
+  width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    width: 1170px;
+    margin: 0 auto;
+  }
+}
+
+.col-actions-header {
+  width: 120px;
+}
+
+.col-actions {
+  width: 120px;
+  text-align: center;
+}
+
+.col-actions .p-button {
+  margin: 1px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.summary-card {
+  padding: 14px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-label {
+  font-size: .8rem;
+  text-transform: uppercase;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.summary-value {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.summary-card.receita .summary-value { color: #16a34a; }
+.summary-card.despesa .summary-value { color: #dc2626; }
+.summary-card.investimento .summary-value { color: #2563eb; }
+.summary-card.saldo .summary-value { color: #16a34a; }
+.summary-card.saldo.negativo .summary-value { color: #dc2626; }
+
+.filter-form {
+  max-width: none;
+  margin: 0 0 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.filter-field {
+  min-width: 160px;
+}
+
+.filter-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: .85rem;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-actions button {
+  width: auto;
+}

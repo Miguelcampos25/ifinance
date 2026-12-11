@@ -1,0 +1,103 @@
+<div class="container">
+
+  <div class="p-col-12">
+    <h1>Transações Financeiras</h1>
+  </div>
+
+  <div class="summary-grid" aria-label="Resumo financeiro do período">
+    <div class="summary-card receita">
+      <span class="summary-label">Receitas</span>
+      <span class="summary-value">{{ totals.receitas | currency: 'BRL' }}</span>
+    </div>
+    <div class="summary-card despesa">
+      <span class="summary-label">Despesas</span>
+      <span class="summary-value">{{ totals.despesas | currency: 'BRL' }}</span>
+    </div>
+    <div class="summary-card investimento">
+      <span class="summary-label">Investimentos</span>
+      <span class="summary-value">{{ totals.investimentos | currency: 'BRL' }}</span>
+    </div>
+    <div class="summary-card saldo" [class.negativo]="totals.saldo < 0">
+      <span class="summary-label">Saldo</span>
+      <span class="summary-value">{{ totals.saldo | currency: 'BRL' }}</span>
+    </div>
+  </div>
+
+  <form class="filter-form p-fluid" (ngSubmit)="search()">
+    <div class="filter-field">
+      <label for="filterType">Tipo</label>
+      <p-select inputId="filterType" [options]="types" placeholder="Todos" name="type"
+        [(ngModel)]="filter.type" [showClear]="true"></p-select>
+    </div>
+    <div class="filter-field">
+      <label for="filterInitialDate">De</label>
+      <p-datepicker inputId="filterInitialDate" dateFormat="dd/mm/yy" name="initialDate"
+        [(ngModel)]="filter.initialDate" [showIcon]="true"></p-datepicker>
+    </div>
+    <div class="filter-field">
+      <label for="filterFinalDate">Até</label>
+      <p-datepicker inputId="filterFinalDate" dateFormat="dd/mm/yy" name="finalDate"
+        [(ngModel)]="filter.finalDate" [showIcon]="true"></p-datepicker>
+    </div>
+    <div class="filter-actions">
+      <button pButton type="submit" label="Filtrar" icon="pi pi-search"></button>
+      <button pButton type="button" label="Limpar" class="p-button-outlined" (click)="clearFilter()"></button>
+    </div>
+  </form>
+
+  <div class="p-grid">
+    <div class="p-col-12">
+      <p-table [value]="transactions" [loading]="loading" responsiveLayout="stack" [breakpoint]="'768px'">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Tipo</th>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th>Valor</th>
+            <th class="col-actions-header"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-transaction>
+          <tr>
+            <td>
+              <span class="type-badge" [ngClass]="transaction.type.toLowerCase()">
+                <i class="pi" [ngClass]="typeIcon(transaction.type)" aria-hidden="true"></i>
+                {{ typeLabel(transaction.type) }}
+              </span>
+            </td>
+            <td>{{ transaction.date | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ transaction.description }}</td>
+            <td>{{ transaction.categoryName || 'Sem categoria' }}</td>
+            <td [ngClass]="transaction.type.toLowerCase()" class="amount-cell">
+              {{ transaction.amount | currency: 'BRL' }}
+            </td>
+            <td class="col-actions">
+              @if (auth.hasPermission(permission.REGISTER_TRANSACTION)) {
+                <a pButton icon="pi pi-pencil" pTooltip="Editar" tooltipPosition="top"
+                  [attr.aria-label]="'Editar transação ' + transaction.description"
+                  [routerLink]="['/transactions', transaction.id]"></a>
+              }
+              <button pButton icon="pi pi-trash" pTooltip="Excluir" tooltipPosition="top"
+                [attr.aria-label]="'Excluir transação ' + transaction.description"
+                [disabled]="!auth.hasPermission(permission.REMOVE_TRANSACTION)"
+                (click)="confirmRemoval(transaction)"></button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="6">
+              Nenhuma transação encontrada para o filtro selecionado.
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    @if (auth.hasPermission(permission.REGISTER_TRANSACTION)) {
+      <div class="p-col-12">
+        <p><a pButton label="Nova Transação" icon="pi pi-plus" routerLink="/transactions/new"></a></p>
+      </div>
+    }
+  </div>
+</div>

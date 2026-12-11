@@ -1,0 +1,40 @@
+<div class="container">
+
+  <form #f="ngForm" (ngSubmit)="login()">
+    <div class="p-grid p-fluid login">
+
+      <div class="p-col-12 title">
+        <h1>iFinance</h1>
+        <p class="subtitle">Controle suas finanças pessoais</p>
+      </div>
+
+      @if (msg) {
+        <div class="p-col-12" role="alert">
+          <div class="p-message p-message-error">{{ msg }}</div>
+        </div>
+      }
+
+      <div class="p-col-12">
+        <label for="user">E-mail</label>
+        <input pInputText id="user" type="email" name="user" placeholder="E-mail"
+          autocomplete="username" [(ngModel)]="credentials.username" required>
+      </div>
+
+      <div class="p-col-12">
+        <label for="password">Senha</label>
+        <input pInputText id="password" type="password" name="password" placeholder="Senha"
+          autocomplete="current-password" [(ngModel)]="credentials.password" required>
+      </div>
+
+      <div class="p-col-12">
+        <p>
+          <button pButton type="submit" label="Login"
+            [disabled]="f.invalid || loading" [loading]="loading"></button>
+        </p>
+        <a pButton label="Cadastrar" class="p-button-outlined" routerLink="/users/new"></a>
+      </div>
+
+    </div>
+  </form>
+
+</div>

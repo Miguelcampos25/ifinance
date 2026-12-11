@@ -1,0 +1,59 @@
+<div class="container">
+  <form #f="ngForm" autocomplete="off" (ngSubmit)="save()">
+
+    <div class="p-grid">
+      <div class="p-col-12 title">
+        <h1>{{ editing ? 'Edição de' : 'Nova' }} Transação</h1>
+      </div>
+
+      <div class="p-col-12 p-md-6 my-2 p-fluid">
+        <label for="type">Tipo</label>
+        <p-select inputId="type" [options]="types" placeholder="Selecione" name="type"
+          [(ngModel)]="transaction.type" #type="ngModel" required></p-select>
+        <app-message [control]="type" error="required" text="Informe o tipo da transação"></app-message>
+      </div>
+
+      <div class="p-col-12 p-md-6 my-2 p-fluid">
+        <label for="date" class="calendar">Data</label>
+        <p-datepicker inputId="date" [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" dateFormat="dd/mm/yy"
+          [(ngModel)]="transaction.date" name="date" #date="ngModel" required>
+        </p-datepicker>
+        <app-message [control]="date" error="required" text="Informe uma data"></app-message>
+      </div>
+
+      <div class="p-col-12 p-md-9 my-2 p-fluid">
+        <label for="description">Descrição</label>
+        <input pInputText id="description" type="text" [(ngModel)]="transaction.description"
+          name="description" #description="ngModel" required maxlength="100">
+        <app-message [control]="description" error="required" text="Informe uma descrição"></app-message>
+      </div>
+
+      <div class="p-col-12 p-md-9 my-2 p-fluid">
+        <label for="category">Categoria (opcional)</label>
+        <p-select inputId="category" [options]="categories" placeholder="Sem categoria" name="category"
+          [(ngModel)]="transaction.categoryId" [showClear]="true"></p-select>
+      </div>
+
+      <div class="p-col-12 p-md-9 my-2 p-fluid">
+        <label for="amount">Valor (R$)</label>
+        <p-inputnumber inputId="amount" mode="currency" currency="BRL" locale="pt-BR"
+          [(ngModel)]="transaction.amount" name="amount" #amount="ngModel" required [min]="0.01" [max]="9999999999999.99">
+        </p-inputnumber>
+        <app-message [control]="amount" error="required" text="Informe um valor"></app-message>
+      </div>
+
+      <div class="p-col-12">
+        <p>
+          <button pButton class="my-2" type="submit" label="Salvar" [disabled]="f.invalid || loading" [loading]="loading"></button>
+          @if (editing) {
+            <button pButton type="button" label="Nova" class="p-button-info" (click)="startNew()"></button>
+          }
+        </p>
+      </div>
+      <div class="p-col-12">
+        <a routerLink="/transactions">Voltar para a pesquisa</a>
+      </div>
+    </div>
+
+  </form>
+</div>

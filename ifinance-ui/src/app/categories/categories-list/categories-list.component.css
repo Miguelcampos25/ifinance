@@ -1,0 +1,28 @@
+.category-form {
+  max-width: none;
+  margin: 0 0 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.category-field {
+  flex: 1 1 240px;
+}
+
+.category-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.category-actions button {
+  width: auto;
+}
+
+.row-editing td {
+  background-color: #eff6ff;
+}

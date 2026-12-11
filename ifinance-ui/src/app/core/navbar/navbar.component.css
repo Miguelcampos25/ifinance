@@ -1,0 +1,101 @@
+.navbar {
+  padding: 15px 0;
+  background-color: var(--p-blue-700, #1d4ed8);
+}
+
+.navbar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+}
+
+.navbar-brand {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  letter-spacing: .5px;
+}
+
+.navbar-toggle {
+  width: auto;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.navbar-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.navbar-menu {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 210px;
+  margin: 0;
+  padding: 0;
+  z-index: 9998;
+  background-color: #1e293b;
+  list-style: none;
+}
+
+.navbar-user {
+  padding: 15px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #334155;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #fff;
+}
+
+.navbar-role {
+  display: block;
+  margin-top: 4px;
+  font-size: .7rem;
+  font-weight: normal;
+  color: #93c5fd;
+}
+
+.navbar-menuitem {
+  padding: 15px;
+}
+
+.navbar-menuitem a,
+.navbar-link {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.navbar-link {
+  width: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.navbar-menuitem a:hover,
+.navbar-menuitem a:focus-visible,
+.navbar-link:hover,
+.navbar-link:focus-visible {
+  color: #fff;
+}
+
+.navbar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  background: rgba(15, 23, 42, .4);
+}
+
+.navbar-close {
+  padding: 12px 15px 0;
+  text-align: right;
+}

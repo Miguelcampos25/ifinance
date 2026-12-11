@@ -1,0 +1,104 @@
+<div class="container">
+  <h1>Relatório por período</h1>
+
+  <form class="filter-form p-fluid" (ngSubmit)="search()">
+    <div class="filter-field">
+      <label for="reportInitialDate">De</label>
+      <p-datepicker inputId="reportInitialDate" dateFormat="dd/mm/yy" name="initialDate"
+        [(ngModel)]="initialDate" [showIcon]="true"></p-datepicker>
+    </div>
+    <div class="filter-field">
+      <label for="reportFinalDate">Até</label>
+      <p-datepicker inputId="reportFinalDate" dateFormat="dd/mm/yy" name="finalDate"
+        [(ngModel)]="finalDate" [showIcon]="true"></p-datepicker>
+    </div>
+    <div class="filter-actions">
+      <button pButton type="submit" label="Gerar relatório" icon="pi pi-search" [disabled]="loading"></button>
+    </div>
+  </form>
+
+  @if (report; as report) {
+    <p class="period">Período: {{ report.initialDate }} a {{ report.finalDate }}</p>
+
+    <div class="summary-grid" aria-label="Totais do período">
+      <div class="summary-card receita">
+        <span class="summary-label">Receitas</span>
+        <span class="summary-value">{{ report.total.receitas | currency: 'BRL' }}</span>
+      </div>
+      <div class="summary-card despesa">
+        <span class="summary-label">Despesas</span>
+        <span class="summary-value">{{ report.total.despesas | currency: 'BRL' }}</span>
+      </div>
+      <div class="summary-card investimento">
+        <span class="summary-label">Investimentos</span>
+        <span class="summary-value">{{ report.total.investimentos | currency: 'BRL' }}</span>
+      </div>
+      <div class="summary-card saldo" [class.negativo]="report.total.saldo < 0">
+        <span class="summary-label">Saldo</span>
+        <span class="summary-value">{{ report.total.saldo | currency: 'BRL' }}</span>
+      </div>
+    </div>
+
+    <h2>Por categoria</h2>
+    <div class="table-wrapper">
+      <table class="report-table">
+        <caption class="sr-only">Totais por categoria no período</caption>
+        <thead>
+          <tr>
+            <th scope="col">Categoria</th>
+            <th scope="col">Receitas</th>
+            <th scope="col">Despesas</th>
+            <th scope="col">Investimentos</th>
+            <th scope="col">Saldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of report.byCategory; track row.label) {
+            <tr>
+              <th scope="row">{{ row.label }}</th>
+              <td>{{ row.receitas | currency: 'BRL' }}</td>
+              <td>{{ row.despesas | currency: 'BRL' }}</td>
+              <td>{{ row.investimentos | currency: 'BRL' }}</td>
+              <td [class.negativo]="row.saldo < 0">{{ row.saldo | currency: 'BRL' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">Nenhuma transação no período.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Por mês</h2>
+    <div class="table-wrapper">
+      <table class="report-table">
+        <caption class="sr-only">Totais por mês no período</caption>
+        <thead>
+          <tr>
+            <th scope="col">Mês</th>
+            <th scope="col">Receitas</th>
+            <th scope="col">Despesas</th>
+            <th scope="col">Investimentos</th>
+            <th scope="col">Saldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of report.byMonth; track row.label) {
+            <tr>
+              <th scope="row">{{ monthLabel(row.label) }}</th>
+              <td>{{ row.receitas | currency: 'BRL' }}</td>
+              <td>{{ row.despesas | currency: 'BRL' }}</td>
+              <td>{{ row.investimentos | currency: 'BRL' }}</td>
+              <td [class.negativo]="row.saldo < 0">{{ row.saldo | currency: 'BRL' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">Nenhuma transação no período.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

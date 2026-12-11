@@ -1,0 +1,53 @@
+<div class="container">
+  <h1>Categorias</h1>
+
+  @if (auth.hasPermission(permission.REGISTER_CATEGORY)) {
+    <form class="category-form p-fluid" autocomplete="off" #f="ngForm" (ngSubmit)="save(f)">
+      <div class="category-field">
+        <label for="categoryName">{{ editing ? 'Editar categoria "' + editing.name + '"' : 'Nova categoria' }}</label>
+        <input #nameInput pInputText id="categoryName" name="categoryName" type="text"
+          [(ngModel)]="name" #categoryName="ngModel" required maxlength="40">
+        <app-message [control]="categoryName" error="required" text="Informe o nome da categoria"></app-message>
+      </div>
+      <div class="category-actions">
+        <button pButton type="submit" [label]="editing ? 'Salvar' : 'Adicionar'"
+          [icon]="editing ? 'pi pi-check' : 'pi pi-plus'"
+          [disabled]="f.invalid || saving" [loading]="saving"></button>
+        @if (editing) {
+          <button pButton type="button" label="Cancelar" icon="pi pi-times" class="p-button-outlined"
+            (click)="cancelEdit(f)"></button>
+        }
+      </div>
+    </form>
+  }
+
+  <p-table [value]="categories" [loading]="loading">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nome</th>
+        <th class="col-actions-header"></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-category>
+      <tr [class.row-editing]="editing?.id === category.id">
+        <td>{{ category.name }}</td>
+        <td class="col-actions">
+          @if (auth.hasPermission(permission.REGISTER_CATEGORY)) {
+            <button pButton icon="pi pi-pencil" pTooltip="Editar" tooltipPosition="top"
+              [attr.aria-label]="'Editar categoria ' + category.name"
+              (click)="startEdit(category)"></button>
+          }
+          <button pButton icon="pi pi-trash" pTooltip="Excluir" tooltipPosition="top"
+            [attr.aria-label]="'Excluir categoria ' + category.name"
+            [disabled]="!auth.hasPermission(permission.REMOVE_CATEGORY)"
+            (click)="confirmRemoval(category)"></button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="2">Nenhuma categoria cadastrada.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
